@@ -1,0 +1,15 @@
+{
+  "appId": "com.fixora.cuoti",
+  "appName": "错题本",
+  "webDir": "www",
+  "server": {
+    "url": "https://cuoti.fixora.com.cn",
+    "hostname": "cuoti.fixora.com.cn",
+    "iosScheme": "https",
+    "androidScheme": "https"
+  },
+  "ios": {
+    "backgroundColor": "ffffff",
+    "contentInset": "never"
+  }
+}

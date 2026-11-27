@@ -1,0 +1,5 @@
+node_modules/
+ios/App/output/
+ios/App/public/
+*.log
+.DS_Store
