@@ -75,6 +75,8 @@ jobs:
             -scheme App \
             -configuration Release \
             -destination 'generic/platform=iOS' \
+            DEVELOPMENT_TEAM=L32YB77TDD \
+            CODE_SIGN_STYLE=Manual \
             -archivePath $RUNNER_TEMP/App.xcarchive \
             archive | tail -30
           xcodebuild -exportArchive \
