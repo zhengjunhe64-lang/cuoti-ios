@@ -5,9 +5,13 @@
     <key>method</key>
     <string>app-store-connect</string>
     <key>teamID</key>
-    <string>TEAM_ID_PLACEHOLDER</string>
+    <string>L32YB77TDD</string>
     <key>signingStyle</key>
-    <string>automatic</string>
+    <string>manual</string>
+    <key>signingCertificate</key>
+    <string>iPhone Distribution: Zhengjun He (L32YB77TDD)</string>
+    <key>signingProvisioningProfile</key>
+    <string>Cuoti AppStore</string>
     <key>uploadSymbols</key>
     <false/>
 </dict>

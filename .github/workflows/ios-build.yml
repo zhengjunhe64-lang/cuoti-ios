@@ -29,6 +29,17 @@ jobs:
           npm ci || npm install
           npx cap sync ios
 
+      - name: Install WWDR intermediate certificates
+        run: |
+          # GitHub 机在美国，可直接从苹果官网下载中间证书
+          for G in G3 G6; do
+            curl -sL -o $RUNNER_TEMP/AppleWWDR$G.cer "https://www.apple.com/certificateauthority/AppleWWDRCA$G.cer" || true
+          done
+          curl -sL -o $RUNNER_TEMP/AppleWWDRCA.cer "https://developer.apple.com/certificationauthority/AppleWWDRCA.cer" || true
+          for F in $RUNNER_TEMP/AppleWWDR*.cer; do
+            file "$F" | grep -q data && sudo security import "$F" -k /Library/Keychains/System.keychain || echo "skip $F (not a cert)"
+          done
+
       - name: Install Apple certificate
         env:
           BUILD_CERTIFICATE_BASE64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
