@@ -10,8 +10,11 @@
     <string>manual</string>
     <key>signingCertificate</key>
     <string>iPhone Distribution: Zhengjun He (L32YB77TDD)</string>
-    <key>signingProvisioningProfile</key>
-    <string>Cuoti AppStore</string>
+    <key>provisioningProfiles</key>
+    <dict>
+        <key>com.fixora.cuoti</key>
+        <string>Cuoti AppStore</string>
+    </dict>
     <key>uploadSymbols</key>
     <false/>
 </dict>
