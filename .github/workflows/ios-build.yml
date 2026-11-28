@@ -77,6 +77,8 @@ jobs:
             -destination 'generic/platform=iOS' \
             DEVELOPMENT_TEAM=L32YB77TDD \
             CODE_SIGN_STYLE=Manual \
+            PROVISIONING_PROFILE_SPECIFIER="Cuoti AppStore" \
+            CODE_SIGN_IDENTITY="iPhone Distribution: Zhengjun He (L32YB77TDD)" \
             -archivePath $RUNNER_TEMP/App.xcarchive \
             archive | tail -30
           xcodebuild -exportArchive \
