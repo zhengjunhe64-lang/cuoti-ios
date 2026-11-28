@@ -71,16 +71,17 @@ jobs:
           EXPORT_METHOD: app-store
         run: |
           cd ios/App
-          xcodebuild -workspace App.xcworkspace \
+          xcodebuild -project App.xcodeproj \
             -scheme App \
             -configuration Release \
+            -destination 'generic/platform=iOS' \
             -archivePath $RUNNER_TEMP/App.xcarchive \
-            archive | tail -20
+            archive | tail -30
           xcodebuild -exportArchive \
             -archivePath $RUNNER_TEMP/App.xcarchive \
             -exportOptionsPlist ../../export-options.plist \
             -exportPath $RUNNER_TEMP/export \
-            -allowProvisioningUpdates | tail -20
+            -allowProvisioningUpdates | tail -30
           ls $RUNNER_TEMP/export/
 
       - name: Upload ipa artifact
