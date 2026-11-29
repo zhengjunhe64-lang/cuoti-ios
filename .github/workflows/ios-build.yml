@@ -97,26 +97,21 @@ jobs:
         run: |
           export GEM_HOME=$RUNNER_TEMP/gems
           gem install fastlane --no-document
-          printf '%s\n' \
-            'default_platform(:ios)' \
-            'platform :ios do' \
-            '  lane :upload do' \
-            '    api_key = app_store_connect_api_key(' \
-            '      key_id: ENV["APPSTORE_KEY_ID"],' \
-            '      issuer_id: ENV["APPSTORE_ISSUER_ID"],' \
-            '      key_content: ENV["APPSTORE_CONNECT_KEY"],' \
-            '      is_key_content_base64: true' \
-            '    )' \
-            '    upload_to_app_store(' \
-            '      api_key: api_key,' \
-            '      ipa: Dir[File.join(ENV["RUNNER_TEMP"], "export", "*.ipa")].first,' \
-            '      skip_screenshots: true,' \
-            '      skip_metadata: true,' \
-            '      run_prebuild_steps: false' \
-            '    )' \
-            '  end' \
-            'end' > Fastfile
-          fastlane ios upload
+          python3 -c "
+          import json, base64, os
+          key = base64.b64decode(os.environ['APPSTORE_CONNECT_KEY']).decode()
+          json.dump({'key_id': os.environ['APPSTORE_KEY_ID'],
+                     'issuer_id': os.environ['APPSTORE_ISSUER_ID'],
+                     'key': key, 'in_house': False},
+                    open(os.path.join(os.environ['RUNNER_TEMP'], 'asc_key.json'), 'w'))
+          "
+          IPA=$(ls $RUNNER_TEMP/export/*.ipa)
+          echo "Uploading $IPA"
+          fastlane run pilot \
+            ipa:"$IPA" \
+            api_key_path:"$RUNNER_TEMP/asc_key.json" \
+            skip_waiting_for_build_processing:true \
+            skip_submission:false
 
       - name: Upload ipa artifact
         uses: actions/upload-artifact@v4
